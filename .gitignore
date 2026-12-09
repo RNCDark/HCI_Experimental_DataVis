@@ -23,3 +23,6 @@ venv/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# data/
+data/survey_responses.csv
