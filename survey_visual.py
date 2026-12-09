@@ -38,8 +38,8 @@ JOURNAL_EXPERIENCE_COLUMN = (
 )
 
 AI_EXPERIENCE_COLUMN = (
-    "Have you ever maintianed a personal journal, "
-    "such as ChatGpt, Google Gemini, Microsoft Copilot, or Claude?"
+    "Have you previously used an AI assistant or chatbot, "
+    "such as ChatGPT, Google Gemini, Microsoft Copilot, or Claude?"
 )
 
 def load_survey_data(file_path: Path) -> pd.DataFrame:
