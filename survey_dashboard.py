@@ -48,7 +48,7 @@ def render_categorical_question(df, column, title):
 
     st.dataframe(
         analyze_categorical(df, column),
-        use_container_width=True
+        width="stretch"
     )
 
     with st.expander("Understanding categorical distributions"):
@@ -81,7 +81,7 @@ def render_multiple_selection_question(df, column, title):
 
     st.dataframe(
         analyze_multiple_selection(df, column),
-        use_container_width=True
+        width="stretch"
     )
 
     with st.expander("Understanding multiple-selection responses"):
@@ -123,7 +123,7 @@ def render_rating_question(df, column, title):
 
     st.dataframe(
         summary.to_frame(name="Value"),
-        use_container_width=True
+        width="stretch"
     )
 
     with st.expander("Understanding rating distributions"):
@@ -161,7 +161,7 @@ def render_importance_question(df, prefix, title):
 
     st.dataframe(
         analyze_importance_matrix(df, prefix),
-        use_container_width=True
+        width="stretch"
     )
 
     with st.expander("Understanding importance ratings"):
