@@ -65,6 +65,23 @@ def render_experimental_dashboard():
         )
         return
 
+    required_columns = {
+        "participant_id",
+        "interface",
+        "completion_time",
+        "errors",
+        "satisfaction"
+    }
+
+    missing_columns = required_columns.difference(df.columns)
+
+    if missing_columns:
+        st.error(
+            "The experimental dataset is missing required columns: "
+            + ", ".join(sorted(missing_columns))
+        )
+        return
+
     col1, col2, col3 = st.columns(3)
 
     col1.metric(
