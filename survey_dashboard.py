@@ -38,6 +38,19 @@ def display_figure(fig):
     st.pyplot(fig)
     plt.close(fig)
 
+def download_summary(summary, title):
+    """Allow users to download aggregated survey results."""
+
+    file_name = title.lower().replace(" ", "_")
+
+    st.download_button(
+        label="Download Summary (CSV)",
+        data=summary.to_csv(index=True),
+        file_name=f"{file_name}_summary.csv",
+        mime="text/csv",
+        key=f"download_{title}"
+    )
+
 
 def render_categorical_question(df, column, title):
     """Display a categorical chart and summary table."""
@@ -46,10 +59,14 @@ def render_categorical_question(df, column, title):
         create_categorical_chart(df, column, title)
     )
 
+    summary = analyze_categorical(df, column)
+
     st.dataframe(
-        analyze_categorical(df, column),
+        summary,
         width="stretch"
     )
+
+    download_summary(summary, title)
 
     with st.expander("Understanding categorical distributions"):
         st.markdown(
@@ -79,10 +96,14 @@ def render_multiple_selection_question(df, column, title):
         "Percentages may exceed 100% when combined."
     )
 
+    summary = analyze_multiple_selection(df, column)
+
     st.dataframe(
-        analyze_multiple_selection(df, column),
+        summary,
         width="stretch"
     )
+
+    download_summary(summary, title)
 
     with st.expander("Understanding multiple-selection responses"):
         st.markdown(
@@ -121,10 +142,14 @@ def render_rating_question(df, column, title):
         f"{summary['Standard Deviation']:.2f}"
     )
 
+    summary_df = summary.to_frame(name="Value")
+
     st.dataframe(
-        summary.to_frame(name="Value"),
+        summary_df,
         width="stretch"
     )
+
+    download_summary(summary_df, title)
 
     with st.expander("Understanding rating distributions"):
         st.markdown(
@@ -159,10 +184,14 @@ def render_importance_question(df, prefix, title):
         "'Not applicable / Unsure' responses."
     )
 
+    summary = analyze_importance_matrix(df, prefix)
+
     st.dataframe(
-        analyze_importance_matrix(df, prefix),
+        summary,
         width="stretch"
     )
+
+    download_summary(summary, title)
 
     with st.expander("Understanding importance ratings"):
         st.markdown(
