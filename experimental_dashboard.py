@@ -25,8 +25,6 @@ def load_data() -> pd.DataFrame:
     return pd.read_csv(DATA_PATH)
 
 def render_experimental_dashboard():
-    df = load_data()
-
     st.title("HCI Experimental Data Visualizer")
 
     st.markdown(
@@ -43,6 +41,29 @@ def render_experimental_dashboard():
         "The results demonstrate analytical and visualization "
         "functionality rather than findings from actual participants."
     )
+
+    try:
+        df = load_data()
+
+    except FileNotFoundError:
+        st.error(
+            "The experimental dataset could not be found. "
+            "Generate the dataset before continuing."
+        )
+        return
+
+    except (ValueError, pd.errors.ParserError):
+        st.error(
+            "The experimental dataset could not be read. "
+            "Verify that the CSV file contains valid data."
+        )
+        return
+
+    if df.empty:
+        st.warning(
+            "The experimental dataset contains no observations."
+        )
+        return
 
     col1, col2, col3 = st.columns(3)
 
