@@ -51,6 +51,21 @@ def render_categorical_question(df, column, title):
         use_container_width=True
     )
 
+    with st.expander("Understanding categorical distributions"):
+        st.markdown(
+            """
+            - **Frequency:** Number of participants who
+              selected a particular response.
+            - **Percentage:** Proportion of valid responses
+              represented by each category.
+            - **Distribution:** Shows how responses are
+              divided among the available categories.
+
+            These results help identify common participant
+            characteristics and preferences.
+            """
+        )
+
 
 def render_multiple_selection_question(df, column, title):
     """Display a multiple-selection chart and summary."""
@@ -68,6 +83,24 @@ def render_multiple_selection_question(df, column, title):
         analyze_multiple_selection(df, column),
         use_container_width=True
     )
+
+    with st.expander("Understanding multiple-selection responses"):
+        st.markdown(
+            """
+            - **Frequency:** Number of participants who
+              selected a particular option.
+            - **Percentage:** Proportion of applicable
+              respondents who selected that option.
+            - **Response overlap:** Participants may select
+              more than one option.
+
+            Combined percentages may exceed 100% because
+            responses are not mutually exclusive.
+
+            These results help identify common preferences,
+            challenges, and feature priorities.
+            """
+        )
 
 
 def render_rating_question(df, column, title):
@@ -93,6 +126,26 @@ def render_rating_question(df, column, title):
         use_container_width=True
     )
 
+    with st.expander("Understanding rating distributions"):
+        st.markdown(
+            """
+            - **Mean:** Average numerical rating.
+            - **Median:** Middle rating when responses
+              are arranged in numerical order.
+            - **Standard deviation:** Indicates how
+              dispersed the ratings are.
+            - **Distribution:** Shows the frequency of
+              responses across the rating scale.
+
+            A higher standard deviation indicates greater
+            variation in participant ratings, while a lower
+            standard deviation indicates more consistent ratings.
+
+            Ratings should be interpreted alongside their
+            distributions rather than relying solely on averages.
+            """
+        )
+
 
 def render_importance_question(df, prefix, title):
     """Display an importance matrix and descriptive statistics."""
@@ -110,6 +163,26 @@ def render_importance_question(df, prefix, title):
         analyze_importance_matrix(df, prefix),
         use_container_width=True
     )
+
+    with st.expander("Understanding importance ratings"):
+        st.markdown(
+            """
+            - **Importance distribution:** Shows how
+              participants rated each characteristic.
+            - **Higher importance ratings:** May indicate
+              stronger participant preferences.
+            - **Lower importance ratings:** May indicate
+              characteristics that participants consider
+              less essential.
+
+            Missing and 'Not applicable / Unsure' responses
+            are excluded from importance percentages.
+
+            These findings can help prioritize application
+            features and usability requirements during
+            user-centered development.
+            """
+        )
 
 def render_question_selector(df, questions, key):
     """Render a selected survey question based on its data type."""
